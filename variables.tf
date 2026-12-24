@@ -160,3 +160,9 @@ variable "custom_request_headers" {
   type        = list(string)
   default     = []
 }
+
+variable "service_account_email" {
+  description = "Email of the service account the sGTM services (tagging and preview) run as. Leave null to keep the current account, which is the default Compute Engine service account for new services."
+  type        = string
+  default     = null
+}

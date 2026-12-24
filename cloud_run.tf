@@ -16,6 +16,7 @@ resource "google_cloud_run_v2_service" "sgtm-cr" {
   ingress    = "INGRESS_TRAFFIC_ALL"
 
   template {
+    service_account = var.service_account_email
     scaling {
       min_instance_count = var.min_instance_count
       max_instance_count = var.max_instance_count
@@ -64,6 +65,7 @@ resource "google_cloud_run_v2_service" "sgtm-cr-preview" {
   ingress    = "INGRESS_TRAFFIC_ALL"
 
   template {
+    service_account = var.service_account_email
     scaling {
       min_instance_count = 1
       max_instance_count = 1
